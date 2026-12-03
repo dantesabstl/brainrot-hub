@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>BRAINROT HUB</title><link rel="stylesheet" href="./style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
+<body><header><div class="logo">BRAINROT <b>HUB</b></div><div class="wallet"><small>ВАШ БАЛАНС</small><strong id="balance">100 VEX</strong></div></header>
+<main><section class="hero"><div><small>WELCOME TO</small><h1>BRAINROT<br><em>HUB</em></h1><p>Собирай. Улучшай. Играй.</p></div><div class="orb">◈</div></section>
+<div class="ticker"><span>✦ ПОСЛЕДНИЕ СОБЫТИЯ</span><div id="ticker">Добро пожаловать в BRAINROT HUB</div></div>
+<section id="cases" class="page active"><div class="heading"><h2>Кейсы</h2><small>ВЫБЕРИ СВОЙ КЕЙС</small></div><div class="grid" id="caseGrid"></div></section>
+<section id="upgrade" class="page"><div class="heading"><h2>Апгрейд</h2><small>СКОРО</small></div><div class="empty">⚡<h3>Апгрейд скоро появится</h3><p>Мы готовим эту функцию.</p></div></section>
+<section id="free" class="page"><div class="heading"><h2>Бесплатно</h2><small>РАЗ В 24 ЧАСА</small></div><div class="freecard"><div class="gift">🎁</div><h3>Ежедневный кейс</h3><p>Один бесплатный кейс каждые 24 часа.</p><button id="freeOpen">ОТКРЫТЬ БЕСПЛАТНО</button><p id="freeStatus" class="muted"></p></div></section>
+<section id="profile" class="page"><div class="heading"><h2>Профиль</h2><small>ВАШ АККАУНТ</small></div><div class="profile"><div class="avatar">👤</div><h3 id="playerName">Игрок</h3><p>Баланс: <b id="profileBalance">100 VEX</b></p><p>Предметов в инвентаре: <b id="itemCount">0</b></p></div><h2 class="subhead">Инвентарь</h2><div id="inventory" class="inventory empty">Пока пусто</div></section>
+</main><nav><button data-page="cases" class="selected">🎁<span>Кейсы</span></button><button data-page="upgrade">⚡<span>Апгрейд</span></button><button data-page="free">🎉<span>Бесплатно</span></button><button data-page="profile">👤<span>Профиль</span></button></nav><div id="toast"></div><script src="./script.js"></script></body></html>
