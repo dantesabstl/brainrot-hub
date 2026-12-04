@@ -1,10 +1,105 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>BRAINROT HUB</title><link rel="stylesheet" href="./style.css"><script src="https://telegram.org/js/telegram-web-app.js"></script></head>
-<body><header><div class="logo">BRAINROT <b>HUB</b></div><div class="wallet"><small>ВАШ БАЛАНС</small><strong id="balance">100 VEX</strong></div></header>
-<main><section class="hero"><div><small>WELCOME TO</small><h1>BRAINROT<br><em>HUB</em></h1><p>Собирай. Улучшай. Играй.</p></div><div class="orb">◈</div></section>
-<div class="ticker"><span>✦ ПОСЛЕДНИЕ СОБЫТИЯ</span><div id="ticker">Добро пожаловать в BRAINROT HUB</div></div>
-<section id="cases" class="page active"><div class="heading"><h2>Кейсы</h2><small>ВЫБЕРИ СВОЙ КЕЙС</small></div><div class="grid" id="caseGrid"></div></section>
-<section id="upgrade" class="page"><div class="heading"><h2>Апгрейд</h2><small>СКОРО</small></div><div class="empty">⚡<h3>Апгрейд скоро появится</h3><p>Мы готовим эту функцию.</p></div></section>
-<section id="free" class="page"><div class="heading"><h2>Бесплатно</h2><small>РАЗ В 24 ЧАСА</small></div><div class="freecard"><div class="gift">🎁</div><h3>Ежедневный кейс</h3><p>Один бесплатный кейс каждые 24 часа.</p><button id="freeOpen">ОТКРЫТЬ БЕСПЛАТНО</button><p id="freeStatus" class="muted"></p></div></section>
-<section id="profile" class="page"><div class="heading"><h2>Профиль</h2><small>ВАШ АККАУНТ</small></div><div class="profile"><div class="avatar">👤</div><h3 id="playerName">Игрок</h3><p>Баланс: <b id="profileBalance">100 VEX</b></p><p>Предметов в инвентаре: <b id="itemCount">0</b></p></div><h2 class="subhead">Инвентарь</h2><div id="inventory" class="inventory empty">Пока пусто</div></section>
-</main><nav><button data-page="cases" class="selected">🎁<span>Кейсы</span></button><button data-page="upgrade">⚡<span>Апгрейд</span></button><button data-page="free">🎉<span>Бесплатно</span></button><button data-page="profile">👤<span>Профиль</span></button></nav><div id="toast"></div><script src="./script.js"></script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09111f">
+  <title>BRAINROT HUB</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn hamburger" id="menuOpen" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    <button class="brand" id="brandHome" aria-label="На главную">BRAINROT <b>HUB</b></button>
+    <h1 class="top-title" id="topTitle">Главная</h1>
+    <button class="balance-chip" id="balanceButton" aria-label="Баланс">
+      <span class="coin">V</span><span id="balance">0</span>
+    </button>
+  </header>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Главное меню">
+    <div class="drawer-head"><div class="drawer-brand">BRAINROT <b>HUB</b></div><button class="icon-btn close-btn" id="menuClose" aria-label="Закрыть">×</button></div>
+    <div class="drawer-user"><div class="user-avatar">👤</div><div><strong id="drawerName">Игрок</strong><small>Добро пожаловать!</small></div></div>
+    <nav class="side-nav">
+      <button data-page="home" class="side-link active"><span>⌂</span>Главная</button>
+      <button data-page="cases" class="side-link"><span>▣</span>Кейсы</button>
+      <button data-page="upgrade" class="side-link"><span>⚡</span>Апгрейд <i>СКОРО</i></button>
+      <button data-page="giveaways" class="side-link"><span>🎁</span>Розыгрыши <i>СКОРО</i></button>
+      <button data-page="profile" class="side-link"><span>♙</span>Профиль</button>
+    </nav>
+    <div class="drawer-foot">BRAINROT HUB <span>DEMO · v2.0</span></div>
+  </aside>
+
+  <main class="content">
+    <section class="page active" id="home">
+      <div class="welcome">
+        <div class="eyebrow">ТВОЯ ИГРОВАЯ ЗОНА</div>
+        <h2>Добро пожаловать<br>в <em>BRAINROT HUB</em></h2>
+        <p>Открывай бесплатные кейсы и собирай коллекцию.</p>
+      </div>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input id="globalSearch" type="search" placeholder="Кейс или брейнрот" autocomplete="off">
+        <button id="clearSearch" aria-label="Очистить поиск">×</button>
+      </label>
+      <div class="search-results" id="searchResults" hidden></div>
+
+      <div class="section-heading">
+        <div><small>ЕЖЕДНЕВНАЯ НАГРАДА</small><h2>Бесплатный кейс</h2></div>
+        <span class="daily-pill">24 ЧАСА</span>
+      </div>
+      <article class="daily-card">
+        <div class="daily-icon">🎁</div>
+        <div class="daily-copy"><strong>Ежедневный кейс</strong><small>Забирай бесплатную награду раз в сутки</small><span id="homeFreeStatus">Доступен для открытия</span></div>
+        <button class="primary-btn" id="homeFreeOpen">Открыть</button>
+      </article>
+
+      <div class="section-heading home-cases-heading">
+        <div><small>ПОСМОТРИ, ЧТО ЕСТЬ</small><h2>Кейсы</h2></div>
+        <button class="text-btn" data-goto="cases">Все кейсы →</button>
+      </div>
+      <div class="mini-grid" id="homeCaseGrid"></div>
+    </section>
+
+    <section class="page" id="cases">
+      <div class="page-intro"><p>Выбирай интересующий кейс</p></div>
+      <div class="case-department">
+        <h2>Бесплатные кейсы</h2>
+        <div class="case-grid" id="freeCaseGrid"></div>
+      </div>
+      <div class="case-department">
+        <h2>Обычные кейсы</h2>
+        <div class="case-grid" id="normalCaseGrid"></div>
+      </div>
+      <div class="case-department">
+        <h2>Редкие кейсы</h2>
+        <div class="case-grid" id="rareCaseGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="upgrade">
+      <div class="coming-card"><div class="coming-icon">⚡</div><div class="eyebrow">В РАЗРАБОТКЕ</div><h2>Апгрейд</h2><p>Раздел появится в одном из следующих обновлений.</p><span class="status-pill">СКОРО</span></div>
+    </section>
+
+    <section class="page" id="giveaways">
+      <div class="coming-card"><div class="coming-icon">🎁</div><div class="eyebrow">В РАЗРАБОТКЕ</div><h2>Розыгрыши</h2><p>Здесь будут отображаться активные розыгрыши и их условия.</p><span class="status-pill">СКОРО</span></div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="profile-card">
+        <div class="profile-avatar">👤</div><div class="eyebrow">ТВОЙ АККАУНТ</div>
+        <h2 id="profileName">Игрок</h2>
+        <div class="profile-balance"><span>Баланс</span><strong><span class="coin small-coin">V</span><b id="profileBalance">0</b> VEX</strong></div>
+        <div class="stats-row"><div><strong id="itemCount">0</strong><small>Предметов</small></div><div><strong id="openedCount">0</strong><small>Открыто кейсов</small></div></div>
+      </div>
+      <div class="section-heading"><div><small>ТВОИ НАХОДКИ</small><h2>Инвентарь</h2></div></div>
+      <div class="inventory" id="inventory"><div class="empty-state">Пока здесь пусто.<br>Открой бесплатный кейс!</div></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./script.js"></script>
+</body>
+</html>
